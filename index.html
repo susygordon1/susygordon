@@ -31,13 +31,7 @@
 
   a{ color:inherit; text-decoration:none; }
 
-  /* ---------- top hairline mark ---------- */
-  .crest-wrap{
-    display:flex;
-    justify-content:center;
-    padding-top:56px;
-  }
-
+  /* ---------- brand crest ---------- */
   .crest{
     width:88px;
     height:88px;
@@ -212,55 +206,377 @@
     50%{ opacity:.35; transform:scale(.7); }
   }
 
-  /* ---------- pillars ---------- */
-  .pillars{
-    background: var(--navy);
-    padding: 46px 24px;
+  /* ---------- top marquee bar ---------- */
+  .marquee-bar{
+    background: var(--navy-deep);
+    overflow:hidden;
+    white-space:nowrap;
+    padding: 10px 0;
   }
 
-  .pillars-inner{
-    max-width: 900px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+  .marquee-track{
+    display:inline-block;
+    animation: marquee 22s linear infinite;
   }
 
-  .pillar{
-    text-align:center;
-    color: var(--ivory);
-    position:relative;
-    padding: 0 8px;
-  }
-
-  .pillar:not(:last-child)::after{
-    content:"";
-    position:absolute;
-    right:-10px;
-    top:8px;
-    bottom:8px;
-    width:1px;
-    background: rgba(198,161,91,.3);
-  }
-
-  .pillar .num{
-    display:block;
-    font-family:'Cormorant Garamond', serif;
-    font-style:italic;
-    color: var(--gold);
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
+  .marquee-track span{
+    display:inline-block;
+    padding: 0 40px;
+    font-size: 12px;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    opacity:.85;
+    color: var(--gold-bright);
+    font-weight: 500;
   }
 
-  .pillar .name{
+  @keyframes marquee{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* ---------- nav bar ---------- */
+  .nav-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px 32px 0;
+  }
+
+  .nav-logo{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+
+  .nav-logo .crest{
+    width:44px;
+    height:44px;
+  }
+
+  .nav-logo .crest span{ font-size:15px; }
+
+  .nav-logo .wordmark{
     font-family:'Cormorant Garamond', serif;
     font-weight:600;
-    font-size: 20px;
+    font-size: 19px;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap: 30px;
+  }
+
+  .nav-links a{
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    position:relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a:focus-visible::after{
+    transform: scaleX(1);
+  }
+
+  .nav-toggle{ display:none; }
+
+  /* ---------- books dropdown ---------- */
+  .nav-dropdown{
+    position:relative;
+  }
+
+  .nav-dropdown-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-family:'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    padding: 0 0 4px;
+    position:relative;
+  }
+
+  .nav-dropdown-btn::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+
+  .nav-dropdown-btn:hover::after,
+  .nav-dropdown-btn:focus-visible::after,
+  .nav-dropdown.open .nav-dropdown-btn::after{
+    transform: scaleX(1);
+  }
+
+  .nav-dropdown-menu{
+    position:absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--cream);
+    border: 1px solid rgba(198,161,91,.4);
+    border-radius: 3px;
+    min-width: 140px;
+    padding: 8px 0;
+    box-shadow: 0 18px 40px -14px rgba(11,30,58,.28);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 20;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu{
+    opacity:1;
+    pointer-events:auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .nav-dropdown-menu a{
+    display:block;
+    padding: 9px 20px;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+    white-space:nowrap;
+  }
+
+  .nav-dropdown-menu a:hover,
+  .nav-dropdown-menu a:focus-visible{
+    background: var(--ivory);
+    color: var(--gold);
+  }
+
+  @media (max-width: 640px){
+    .nav-bar{ flex-direction:column; gap:18px; padding: 20px 22px 0; }
+    .nav-links{ gap: 20px; flex-wrap:wrap; justify-content:center; }
+  }
+
+  /* ---------- latest episode ---------- */
+  .episode{
+    padding: 80px 32px 0;
+    border-top: 1px solid rgba(198,161,91,.25);
+  }
+
+  .episode-inner{
+    max-width: 1180px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
+    align-items:center;
+  }
+
+  .episode-frame{
+    position:relative;
+    aspect-ratio: 16/9;
+    background: var(--navy);
+    border-radius: 4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .episode-frame::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border: 1px solid rgba(198,161,91,.4);
+    border-radius: 3px;
+  }
+
+  .episode-play{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    border: 1.5px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1;
+  }
+
+  .episode-play::after{
+    content:"";
+    border-left: 14px solid var(--gold);
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    margin-left: 4px;
+  }
+
+  .episode-badge{
+    position:absolute;
+    top:16px;
+    left:16px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    border: 1px solid rgba(198,161,91,.5);
+    padding: 5px 12px;
+    border-radius: 999px;
+    z-index:1;
+  }
+
+  .episode-text .eyebrow{
+    opacity:1;
+    animation:none;
+  }
+
+  .episode-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    color: var(--navy);
+    font-size: clamp(28px, 3.6vw, 38px);
+    margin-top: 10px;
+    line-height:1.2;
+  }
+
+  .episode-summary{
+    margin-top: 18px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #454545;
+    max-width: 520px;
+  }
+
+  .episode-status{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-top: 26px;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight:500;
+  }
+
+  .episode-status .dot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background: var(--gold);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @media (max-width: 860px){
+    .episode-inner{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- blog section ---------- */
+  .blog{
+    padding: 80px 32px 90px;
+    border-top: 1px solid rgba(198,161,91,.25);
+  }
+
+  .blog-inner{
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .blog-header{
+    text-align:center;
+    margin-bottom: 52px;
+  }
+
+  .blog-header .eyebrow{
+    opacity:1;
+    animation:none;
+  }
+
+  .blog-heading{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    color: var(--navy);
+    font-size: clamp(30px, 4vw, 42px);
     letter-spacing: 1px;
-    color: #fff;
+    margin-top: 10px;
+  }
+
+  .blog-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .post-card{
+    background: #fff;
+    border: 1px solid rgba(198,161,91,.3);
+    border-radius: 4px;
+    padding: 30px 26px 26px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .post-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -24px rgba(11,30,58,.25);
+  }
+
+  .post-tag{
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .post-card h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+
+  .post-card p{
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #4a4a4a;
+    flex-grow:1;
+  }
+
+  .post-status{
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9a9a9a;
+    font-style: italic;
+  }
+
+  @media (max-width: 860px){
+    .blog-grid{ grid-template-columns: 1fr; }
   }
 
   /* ---------- footer ---------- */
@@ -310,12 +626,6 @@
   }
 
   @media (max-width: 640px){
-    .pillars-inner{
-      grid-template-columns: repeat(2, 1fr);
-      row-gap: 34px;
-    }
-    .pillar:nth-child(2)::after{ display:none; }
-    .crest-wrap{ padding-top: 40px; }
     .hero{ padding: 26px 22px 54px; }
   }
 
@@ -330,15 +640,40 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-  <div class="crest-wrap">
-    <div class="crest" aria-hidden="true"><span>SG</span></div>
+  <div class="marquee-bar" role="marquee" aria-label="Announcement">
+    <div class="marquee-track" aria-hidden="true">
+      <span>Blessed and Highly Favored</span>
+      <span>Blessed and Highly Favored</span>
+      <span>Blessed and Highly Favored</span>
+      <span>Blessed and Highly Favored</span>
+      <span>Blessed and Highly Favored</span>
+      <span>Blessed and Highly Favored</span>
+    </div>
   </div>
+
+  <nav class="nav-bar" aria-label="Primary">
+    <div class="nav-logo">
+      <div class="crest" aria-hidden="true"><span>SG</span></div>
+      <span class="wordmark">Susy Gordon</span>
+    </div>
+    <div class="nav-links">
+      <a href="#top">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Books</button>
+        <div class="nav-dropdown-menu">
+          <a href="https://a.co/d/0eKsRmSZ" target="_blank" rel="noopener">English</a>
+          <a href="https://a.co/d/09k8hJCm" target="_blank" rel="noopener">Espa&ntilde;ol</a>
+        </div>
+      </div>
+      <a href="#merch">Merch</a>
+      <a href="#blogs">Susy's Blogs</a>
+    </div>
+  </nav>
 
   <main class="hero">
     <div class="hero-text">
-      <p class="eyebrow">Faith &middot; Fitness &middot; Finance &middot; Family</p>
       <div class="rule"></div>
       <h1 class="brand">
         SUSY
@@ -361,23 +696,58 @@
     </div>
   </main>
 
-  <section class="pillars" aria-label="Four pillars">
-    <div class="pillars-inner">
-      <div class="pillar">
-        <span class="num">Pillar</span>
-        <span class="name">Faith</span>
+  <section class="episode" id="podcast">
+    <div class="episode-inner">
+      <div class="episode-frame">
+        <span class="episode-badge">Episode 1</span>
+        <iframe
+          src="https://www.youtube.com/embed/pxpAatVfBjY"
+          title="Blessed and Highly Favored &mdash; Get Your Hopes Up"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          style="position:absolute; inset:0; width:100%; height:100%; border-radius:4px; z-index:0;">
+        </iframe>
       </div>
-      <div class="pillar">
-        <span class="num">Pillar</span>
-        <span class="name">Fitness</span>
+      <div class="episode-text">
+        <p class="eyebrow">Blessed and Highly Favored</p>
+        <h2 class="episode-title">Get Your Hopes Up</h2>
+        <p class="episode-summary">
+          Life convinced a lot of us to lower our expectations. In this first episode, Susy shares her own story &mdash; twenty-five years in corporate America, a season lost to addiction, a season of homelessness &mdash; and the God who wasn't finished with her. This episode sets the heart of the podcast: faith, business, purpose, identity, and healing.
+        </p>
+        <div class="episode-status">
+          <span class="dot"></span>
+          <a href="https://youtu.be/pxpAatVfBjY" target="_blank" rel="noopener" style="color:inherit;">Watch on YouTube</a>
+        </div>
       </div>
-      <div class="pillar">
-        <span class="num">Pillar</span>
-        <span class="name">Finance</span>
+    </div>
+  </section>
+
+  <section class="blog" id="blogs">
+    <div class="blog-inner">
+      <div class="blog-header">
+        <p class="eyebrow">Susy Speaks Life</p>
+        <h2 class="blog-heading">From the Blog</h2>
       </div>
-      <div class="pillar">
-        <span class="num">Pillar</span>
-        <span class="name">Family</span>
+      <div class="blog-grid">
+        <article class="post-card">
+          <span class="post-tag">Faith</span>
+          <h3>Where I Hear Him Clearest</h3>
+          <p>His voice comes through loudest when the water's running &mdash; the kitchen sink, the shower, doesn't matter. I know it because I've heard it before. That's where this whole brand was born.</p>
+          <span class="post-status">Coming soon</span>
+        </article>
+        <article class="post-card">
+          <span class="post-tag">Backseat Blessings</span>
+          <h3>The Passenger Who Cried in My Backseat</h3>
+          <p>A ten-minute ride, a stranger's hardest season, and what happened when I just listened instead of talking.</p>
+          <span class="post-status">Coming soon</span>
+        </article>
+        <article class="post-card">
+          <span class="post-tag">Book Notes</span>
+          <h3>Why I Wrote The Freedom Journey</h3>
+          <p>The story behind the 365-day devotional &mdash; and why freedom grows one day at a time, not all at once.</p>
+          <span class="post-status">Coming soon</span>
+        </article>
       </div>
     </div>
   </section>
@@ -387,6 +757,33 @@
     <p class="contact">Follow along soon &middot; <a href="mailto:susyordon89@gmail.com">susyordon89@gmail.com</a></p>
     <p class="copyright">&copy; 2026 Susy Speaks Life</p>
   </footer>
+
+  <script>
+    (function(){
+      var dropdown = document.querySelector('.nav-dropdown');
+      var btn = document.querySelector('.nav-dropdown-btn');
+      if(!dropdown || !btn) return;
+
+      function closeMenu(){
+        dropdown.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var isOpen = dropdown.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', function(e){
+        if(!dropdown.contains(e.target)) closeMenu();
+      });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') closeMenu();
+      });
+    })();
+  </script>
 
 </body>
 </html>
