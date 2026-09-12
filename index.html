@@ -10,6 +10,10 @@
     --gold: #C9A24C;
     --navy: #1B2A4A;
     --cream: #F4EEE1;
+    --card-bg: #FFFFFF;
+    --band-bg: #EFE6D0;
+    --border: #E4DCC8;
+    --muted: #A39D8C;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream); font-family: 'DM Sans', system-ui, sans-serif; }
@@ -19,13 +23,20 @@
   .ticker-track { display:inline-flex; gap:56px; animation: ticker 26s linear infinite; }
   .ticker-track span { font-family:'DM Sans', sans-serif; font-weight:700; font-size:12px; letter-spacing:2px; color:var(--gold); }
 
-  header { display:flex; align-items:center; justify-content:space-between; padding:22px 64px; border-bottom:1px solid #e4dcc8; flex-wrap:wrap; gap:16px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 64px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:16px; }
   .brand { display:flex; align-items:center; gap:12px; }
   .monogram { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display', serif; font-size:15px; color:var(--navy); }
   .wordmark { font-family:'Playfair Display', serif; font-weight:700; font-size:19px; letter-spacing:1px; color:var(--navy); }
   .header-right { display:flex; align-items:center; gap:36px; flex-wrap:wrap; }
   nav { display:flex; gap:28px; flex-wrap:wrap; }
   nav span { font-family:'DM Sans', sans-serif; font-weight:700; font-size:12px; letter-spacing:1px; color:var(--navy); }
+  .nav-dropdown { position: relative; }
+  .nav-dropdown > span { cursor: default; }
+  .nav-dropdown .menu { display: none; position: absolute; top: 100%; left: 0; margin-top: 10px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 0; min-width: 190px; box-shadow: 0 10px 24px rgba(20,20,10,0.12); z-index: 10; }
+  .nav-dropdown .menu a { display: block; padding: 6px 16px; font-family:'DM Sans', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.3px; color: var(--navy); }
+  .nav-dropdown .menu .menu-label { padding: 8px 16px 2px; font-family:'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
+  .nav-dropdown .menu .menu-label:not(:first-child) { margin-top: 4px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .nav-dropdown:hover .menu, .nav-dropdown:focus-within .menu { display: block; }
   .lang-toggle { display:flex; align-items:center; border:1px solid var(--navy); border-radius:20px; overflow:hidden; font-family:'DM Sans', sans-serif; font-weight:700; font-size:11px; letter-spacing:0.5px; }
   .lang-toggle div { padding:6px 14px; }
   .lang-toggle .active { background:var(--navy); color:var(--cream); }
@@ -45,15 +56,28 @@
 
   .hub { max-width:1150px; margin:0 auto; padding:8px 64px 88px; display:flex; flex-direction:column; align-items:center; gap:40px; }
   .hub h2 { font-family:'Playfair Display', serif; font-weight:700; font-size:30px; color:var(--navy); text-align:center; margin:0; }
-  .card-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; width:100%; }
-  .card { display:flex; flex-direction:column; gap:12px; padding:24px; background:#ffffff; border:1px solid #e4dcc8; border-radius:8px; }
+  .card-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; width:100%; }
+  .card { display:flex; flex-direction:column; gap:12px; padding:24px; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; }
   .card h3 { font-family:'Playfair Display', serif; font-weight:700; font-size:18.5px; color:var(--navy); margin:0; }
   .card p { font-family:'DM Sans', sans-serif; font-size:13px; color:#6b6455; line-height:1.5; flex-grow:1; margin:0; }
   .card a.cta { font-family:'DM Sans', sans-serif; font-weight:700; font-size:11.5px; letter-spacing:0.4px; color:var(--gold); }
-  .card .soon { font-family:'DM Sans', sans-serif; font-weight:700; font-size:10.5px; letter-spacing:0.4px; color:#a39d8c; }
+  .card .soon { font-family:'DM Sans', sans-serif; font-weight:700; font-size:10.5px; letter-spacing:0.4px; color:var(--muted); }
 
-  footer { padding:28px 64px; text-align:center; }
-  footer span { font-family:'DM Sans', sans-serif; font-size:11.5px; letter-spacing:0.5px; color:#8f8977; }
+  .blog-band { background: var(--band-bg); padding: 64px; }
+  .blog-inner { max-width: 1150px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .blog-inner h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; color: var(--navy); text-align: center; margin: 0; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .blog-card { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--card-bg); border-radius: 8px; }
+  .blog-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; color: var(--navy); line-height: 1.3; margin: 0; }
+  .blog-card p { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6b6455; line-height: 1.5; margin: 0; }
+  .blog-card .tag { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.4px; color: var(--gold); }
+
+  footer { padding:28px 64px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  footer span { font-family:'DM Sans', sans-serif; font-size:11.5px; letter-spacing:0.5px; color:var(--muted); }
+  .social-row { display:flex; align-items:center; gap:18px; }
+  .social-row a { color: var(--navy); display:flex; }
+  .social-row a:hover { color: var(--gold); }
+  .social-handle { font-family:'DM Sans', sans-serif; font-weight:700; font-size:11.5px; letter-spacing:0.5px; color:var(--navy); }
 
   @media (max-width: 900px) {
     header { padding:18px 24px; }
@@ -64,6 +88,8 @@
     .hero-photo { max-width:100%; }
     .hub { padding:8px 24px 56px; }
     .card-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .blog-band { padding: 48px 24px; }
+    .blog-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     .card-grid { grid-template-columns:1fr; }
@@ -88,7 +114,17 @@
   <div class="header-right">
     <nav>
       <span>HOME</span>
-      <span>BOOKS</span>
+      <div class="nav-dropdown" tabindex="0">
+        <span>BOOKS</span>
+        <div class="menu">
+          <div class="menu-label">The Freedom Journey</div>
+          <a href="https://a.co/d/0eKsRmSZ">English</a>
+          <a href="https://a.co/d/09k8hJCm">Espa&ntilde;ol</a>
+          <div class="menu-label">365 Day Devotional</div>
+          <a href="https://a.co/d/03hPxaxe">English</a>
+          <a href="https://a.co/d/08uqYeAc">Espa&ntilde;ol</a>
+        </div>
+      </div>
       <span>MERCH</span>
       <span>SUSY'S BLOGS</span>
     </nav>
@@ -105,7 +141,7 @@
 
 <div class="hero">
   <div class="hero-copy">
-    <div class="eyebrow">MEDIA &middot; MENTORSHIP &middot; PROTECTION</div>
+    <div class="eyebrow">AWAKENING &middot; PROTECTION &middot; STORY</div>
     <h1>SUSY GORDON</h1>
     <p>Short words of encouragement, spoken from a place that isn't mine alone. <strong>He is the source. This is the brand.</strong></p>
     <a class="explore-link" href="#hub">&darr; EXPLORE MY WORK</a>
@@ -122,23 +158,12 @@
 
     <div class="card">
       <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4.5" width="20" height="14" rx="2"></rect>
-        <path d="M10 9l5 3-5 3V9z" fill="#1B2A4A" stroke="none"></path>
-        <path d="M8 21.5h8"></path>
-      </svg>
-      <h3>Mega Mission Media</h3>
-      <p>Digital media production &mdash; websites, social content, podcasting, and video with a mission.</p>
-      <a class="cta" href="https://www.megamissionmedia.com">VISIT THE STUDIO &rarr;</a>
-    </div>
-
-    <div class="card">
-      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"></circle>
         <path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"></path>
       </svg>
-      <h3>Coaching &amp; Mentoring</h3>
-      <p>One-on-one coaching to help you move from where you are to where you're called.</p>
-      <span class="soon">PAGE COMING SOON</span>
+      <h3>Spiritual Awakening &amp; Coaching</h3>
+      <p>Learning to read the Bible, hear God, and walk in relationship with Him &mdash; like having a pastor, without the title. Preparing you for the afterlife.</p>
+      <a class="cta" href="coaching.html">VIEW COACHING PAGE &rarr;</a>
     </div>
 
     <div class="card">
@@ -147,26 +172,62 @@
         <path d="M9 12l2 2 4-4"></path>
       </svg>
       <h3>Get Properly Protected</h3>
-      <p>&ldquo;I can help you get properly protected &mdash; for this life and the afterlife.&rdquo; Life insurance, done personally.</p>
+      <p>&ldquo;I can help you get properly protected &mdash; covering your life, and your family's, right here in this life.&rdquo; Life insurance, done personally.</p>
       <span class="soon">PAGE COMING SOON</span>
     </div>
 
     <div class="card">
       <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-        <path d="M5 10a7 7 0 0 0 14 0"></path>
-        <path d="M12 19v3"></path>
-        <path d="M8 22h8"></path>
+        <path d="M4 4.5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4v-13z"></path>
+        <path d="M21 4.5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7v-13z"></path>
       </svg>
-      <h3>Podcast Co-host</h3>
-      <p>Want to be a guest or co-host on the show? Every story has a place here &mdash; share yours.</p>
-      <span class="soon">FORM COMING SOON</span>
+      <h3>Seeker of Story</h3>
+      <p>Want to be a podcast co-host or share your testimony? Every story has a place here &mdash; share yours.</p>
+      <a class="cta" href="https://seekerofstory.org">VISIT SEEKER OF STORY &rarr;</a>
     </div>
 
   </div>
 </div>
 
+<div class="blog-band">
+  <div class="blog-inner">
+    <h2>From the Blog: Get Properly Protected</h2>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <h3>What Happens to Your Debt When You Die?</h3>
+        <p>The answer surprises most families &mdash; and it's avoidable.</p>
+        <span class="tag">NEW POST SOON</span>
+      </div>
+      <div class="blog-card">
+        <h3>The Beneficiary Mistake Almost Everyone Makes</h3>
+        <p>One overlooked form can undo your entire plan.</p>
+        <span class="tag">NEW POST SOON</span>
+      </div>
+      <div class="blog-card">
+        <h3>Why Waiting One More Year Costs More Than You Think</h3>
+        <p>The real price of &ldquo;I'll get to it later.&rdquo;</p>
+        <span class="tag">NEW POST SOON</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
+  <div class="social-row">
+    <a href="https://facebook.com/susygordon89" aria-label="Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8.5h2.5V5h-2.5c-2.2 0-4 1.8-4 4v2.5H9V15h2v6h3v-6h2.5l.5-3.5H14V9c0-.3.2-.5.5-.5H15z"></path></svg>
+    </a>
+    <a href="https://instagram.com/susygordon89" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+    </a>
+    <a href="https://www.tiktok.com/@susygordon89" aria-label="TikTok">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4v9.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M15 4c0 2.5 2 4.5 4.5 4.5"></path></svg>
+    </a>
+    <a href="https://youtube.com/@susygordon89" aria-label="YouTube">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"></rect><path d="M10.5 9.5l4 2.5-4 2.5v-5z" fill="currentColor" stroke="none"></path></svg>
+    </a>
+    <span class="social-handle">@susygordon89</span>
+  </div>
   <span>Susy Gordon &middot; Fort Worth, TX</span>
 </footer>
 
