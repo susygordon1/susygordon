@@ -43,7 +43,8 @@
   .dd-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,33,61,.12);padding:18px 22px;min-width:270px;display:none;text-transform:none;letter-spacing:0}
   .dd:hover .dd-panel, .dd:focus-within .dd-panel{display:block}
   .dd-panel h4{font-family:"Playfair Display",serif;font-size:15px;color:var(--navy);margin:4px 0 6px}
-  .dd-panel a{display:block;font-weight:500;font-size:14px;color:var(--muted);padding:3px 0}
+  .dd-panel a{display:block;font-weight:500;font-size:14px;color:var(--muted);padding:6px 0}
+  .dd-panel a b{color:var(--navy);font-weight:700}
   .dd-panel a:hover{color:var(--gold)}
   .dd-panel hr{border:0;border-top:1px solid var(--line);margin:10px 0}
   .actions{display:flex;align-items:center;gap:16px}
@@ -62,6 +63,7 @@
   .hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
   .hero p.lede{font-size:18px;color:var(--muted);max-width:520px}
   .hero p.lede b{color:var(--navy)}
+  .hero p.lede .ts{display:block;font-size:20px;margin-bottom:6px}
   .rule{width:90px;height:2px;background:var(--gold);margin:26px 0}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.05em;transition:all .2s}
   .btn-navy{background:var(--navy);color:#fff}
@@ -88,7 +90,7 @@
   .icon{width:66px;height:66px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;margin:34px 0 18px;color:var(--gold);background:var(--cream);position:relative}
   .icon svg{width:30px;height:30px}
   .pillar .tag{font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--gold);text-transform:uppercase}
-  .pillar h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:24px;line-height:1.2;margin:8px 0 12px;position:relative}
+  .pillar h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:24px;line-height:1.2;margin:8px 0 12px;position:relative;min-height:2.4em;display:flex;align-items:center;justify-content:center}
   .pillar p{font-size:15px;color:var(--muted);flex:1;position:relative}
   .pillar .mini{width:40px;height:2px;background:var(--gold);margin:0 auto 16px}
   .pillar .more{margin-top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--navy);border:1.5px solid var(--navy);padding:10px 18px;border-radius:999px;position:relative;transition:all .2s}
@@ -144,7 +146,9 @@
   .social a:hover{background:var(--gold-2);color:var(--navy)}
   .social svg{width:18px;height:18px}
   .handle{font-weight:700;color:var(--gold-2);margin-left:8px}
-  .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;font-size:13px;text-align:center;color:#8f99b0}
+  .copy a.mmm{color:var(--gold-2);font-weight:700}
+  .copy a.mmm:hover{text-decoration:underline}
+  .copy{line-height:2;border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;font-size:13px;text-align:center;color:#8f99b0}
 
   /* Mobile */
   @media (max-width:1020px){
@@ -155,6 +159,7 @@
     .pillars{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:760px){
+    .pillar h3{min-height:0}
     .hero{padding:44px 0 50px}
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .portrait{justify-self:center;order:-1;max-width:340px}
@@ -201,21 +206,19 @@
       <span class="brand-text"><strong>Susy Gordon</strong><small data-en="The Launch Pad" data-es="La Plataforma">The Launch Pad</small></span>
     </a>
     <nav class="menu" id="menu">
-      <a href="#top" class="active" data-en="Home" data-es="Inicio">Home</a>
+      <a href="index.html" class="active" data-en="Home" data-es="Inicio">Home</a>
+      <a href="about.html" data-en="About" data-es="Sobre Mí">About</a>
       <div class="dd">
-        <button type="button" data-en="Books ▾" data-es="Libros ▾">Books ▾</button>
+        <button type="button" data-en="Pillars ▾" data-es="Pilares ▾">Pillars ▾</button>
         <div class="dd-panel">
-          <h4>The Freedom Journey</h4>
-          <a href="https://a.co/d/0eKsRmSZ" target="_blank" rel="noopener">English</a>
-          <a href="https://a.co/d/09k8hJCm" target="_blank" rel="noopener">Español</a>
-          <hr>
-          <h4>The Freedom Journey: 365 Day Devotional</h4>
-          <a href="https://a.co/d/03hPxaxe" target="_blank" rel="noopener">English</a>
-          <a href="https://a.co/d/08uqYeAc" target="_blank" rel="noopener">Español</a>
+          <a href="faith.html"><b data-en="Faith" data-es="Fe">Faith</b> · Speak Life Ministry</a>
+          <a href="fitness.html"><b data-en="Fitness" data-es="Salud">Fitness</b> · <span data-en="The Fitness Sanctuary" data-es="El Santuario de Salud">The Fitness Sanctuary</span></a>
+          <a href="finance.html"><b data-en="Finance" data-es="Finanzas">Finance</b> · <span data-en="Protect &amp; Build" data-es="Proteger y Construir">Protect &amp; Build</span></a>
+          <a href="family.html"><b data-en="Family" data-es="Familia">Family</b> · <span data-en="Restore" data-es="Restaurar">Restore</span></a>
         </div>
       </div>
-      <a href="#" data-en="Merch" data-es="Tienda">Merch</a>
-      <a href="#blog" data-en="Blog" data-es="Blog">Blog</a>
+      <a href="merchandise.html" data-en="Merchandise" data-es="Tienda">Merchandise</a>
+      <a href="blog.html" data-en="Blog" data-es="Blog">Blog</a>
     </nav>
     <div class="actions">
       <a class="call" href="tel:+18178608989"><span class="full">☎ Call </span>817-860-8989</a>
@@ -236,7 +239,7 @@
     <div>
       <div class="eyebrow" data-en="Faith · Fitness · Finance · Family" data-es="Fe · Salud · Finanzas · Familia">Faith · Fitness · Finance · Family</div>
       <h1 data-en="Your Launch Pad to <em>Freedom</em>" data-es="Tu Plataforma hacia la <em>Libertad</em>">Your Launch Pad to <em>Freedom</em></h1>
-      <p class="lede" data-en="Built on the foundation of <b>The Freedom Journey.</b> Choose where you want to start, and let's take the next step together." data-es="Construida sobre el fundamento de <b>La Jornada de Libertad.</b> Elige por dónde quieres empezar y demos juntos el siguiente paso.">Built on the foundation of <b>The Freedom Journey.</b> Choose where you want to start, and let's take the next step together.</p>
+      <p class="lede"><b class="ts" data-en="Transformation starts here." data-es="La transformación comienza aquí.">Transformation starts here.</b> <span data-en="Built on the foundation of <b>The Freedom Journey.</b> Choose where you want to begin, and let's write the next chapter together." data-es="Construida sobre el fundamento de <b>La Jornada de Libertad.</b> Elige por dónde quieres comenzar y escribamos juntos el próximo capítulo.">Built on the foundation of <b>The Freedom Journey.</b> Choose where you want to begin, and let's write the next chapter together.</span></p>
       <div class="rule"></div>
       <div class="hero-btns">
         <a href="#pillars" class="btn btn-navy" data-en="Explore the Pillars ↓" data-es="Explora los Pilares ↓">Explore the Pillars ↓</a>
@@ -254,7 +257,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow" data-en="The Four Pillars" data-es="Los Cuatro Pilares">The Four Pillars</div>
-      <h2 data-en="Where Would You Like to Start?" data-es="¿Por Dónde Te Gustaría Empezar?">Where Would You Like to Start?</h2>
+      <h2 data-en="Where Would You Like to Start Your Transformation?" data-es="¿Dónde Te Gustaría Comenzar Tu Transformación?">Where Would You Like to Start Your Transformation?</h2>
       <p data-en="Every part of a free life stands on the same foundation. Pick the pillar where you need strength most." data-es="Cada parte de una vida libre descansa sobre el mismo fundamento. Elige el pilar donde más necesitas fuerza.">Every part of a free life stands on the same foundation. Pick the pillar where you need strength most.</p>
     </div>
 
@@ -265,8 +268,8 @@
         <div class="tag" data-en="Faith" data-es="Fe">Faith</div>
         <h3>Speak Life Ministry</h3>
         <div class="mini"></div>
-        <p data-en="Sermons, teaching, my testimony and journey, and walking in relationship with God." data-es="Prédicas, enseñanza, mi testimonio y jornada, y caminar en relación con Dios.">Sermons, teaching, my testimony and journey, and walking in relationship with God.</p>
-        <a href="#" class="more" data-en="Learn More →" data-es="Saber Más →">Learn More →</a>
+        <p data-en="Community outreach and a voice for the homeless. See where we're serving next, hear their stories, and give to support the mission." data-es="Alcance comunitario y una voz para las personas sin hogar. Mira dónde serviremos, escucha sus historias y da para apoyar la misión.">Community outreach and a voice for the homeless. See where we're serving next, hear their stories, and give to support the mission.</p>
+        <a href="faith.html" class="more" data-en="Serve &amp; Give →" data-es="Servir y Dar →">Serve &amp; Give →</a>
       </article>
 
       <article class="pillar">
@@ -275,8 +278,8 @@
         <div class="tag" data-en="Fitness" data-es="Salud">Fitness</div>
         <h3 data-en="The Fitness Sanctuary" data-es="El Santuario de Salud">The Fitness Sanctuary</h3>
         <div class="mini"></div>
-        <p data-en="Workout plans and faith-based fitness. Transforming body and mind together." data-es="Planes de ejercicio y salud basada en la fe. Transformando cuerpo y mente juntos.">Workout plans and faith-based fitness. Transforming body and mind together.</p>
-        <a href="#" class="more" data-en="Learn More →" data-es="Saber Más →">Learn More →</a>
+        <p data-en="Wellness for body, mind, and spirit: workout plans, faith-based fitness, and massage therapy." data-es="Bienestar para cuerpo, mente y espíritu: planes de ejercicio, salud basada en la fe y terapia de masaje.">Wellness for body, mind, and spirit: workout plans, faith-based fitness, and massage therapy.</p>
+        <a href="fitness.html" class="more" data-en="Start Moving →" data-es="Comienza a Moverte →">Start Moving →</a>
       </article>
 
       <article class="pillar">
@@ -285,8 +288,8 @@
         <div class="tag" data-en="Finance" data-es="Finanzas">Finance</div>
         <h3 data-en="Protect &amp; Build" data-es="Proteger y Construir">Protect &amp; Build</h3>
         <div class="mini"></div>
-        <p data-en="Life insurance to protect your family, plus business planning and startup guidance." data-es="Seguro de vida para proteger a tu familia, además de planificación y arranque de negocios.">Life insurance to protect your family, plus business planning and startup guidance.</p>
-        <a href="#" class="more" data-en="Learn More →" data-es="Saber Más →">Learn More →</a>
+        <p data-en="Life insurance to protect your family, plus business planning and startup plans to launch what God put in you." data-es="Seguro de vida para proteger a tu familia, además de planificación de negocios y planes de arranque para lanzar lo que Dios puso en ti.">Life insurance to protect your family, plus business planning and startup plans to launch what God put in you.</p>
+        <a href="finance.html" class="more" data-en="Protect &amp; Build →" data-es="Proteger y Construir →">Protect &amp; Build →</a>
       </article>
 
       <article class="pillar">
@@ -295,8 +298,8 @@
         <div class="tag" data-en="Family" data-es="Familia">Family</div>
         <h3 data-en="Restore" data-es="Restaurar">Restore</h3>
         <div class="mini"></div>
-        <p data-en="One-on-one guidance for individuals and families through life's hardest seasons." data-es="Acompañamiento personal para individuos y familias en las temporadas más difíciles.">One-on-one guidance for individuals and families through life's hardest seasons.</p>
-        <a href="#" class="more" data-en="Learn More →" data-es="Saber Más →">Learn More →</a>
+        <p data-en="One-on-one guidance for individuals and families through life's hardest seasons. Restoration, deliverance, and a blueprint for drawing closer to God." data-es="Acompañamiento personal para individuos y familias en las temporadas más difíciles. Restauración, liberación y un plan para acercarse más a Dios.">One-on-one guidance for individuals and families through life's hardest seasons. Restoration, deliverance, and a blueprint for drawing closer to God.</p>
+        <a href="family.html" class="more" data-en="Begin Restoration →" data-es="Comienza la Restauración →">Begin Restoration →</a>
       </article>
     </div>
   </div>
@@ -412,7 +415,7 @@
         <span class="handle">@susygordon89</span>
       </div>
     </div>
-    <div class="copy">© 2026 Susy Gordon · <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></div>
+    <div class="copy">© 2026 Susy Gordon · <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span><br><span data-en="Powered by" data-es="Desarrollado por">Powered by</span> <a href="https://megamissionmedia.com" target="_blank" rel="noopener" class="mmm">Mega Mission Media</a></div>
   </div>
 </footer>
 
