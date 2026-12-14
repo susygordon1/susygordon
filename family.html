@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restore: The Blueprint | Susy Gordon</title>
+<meta name="description" content="Susy Gordon: The Launch Pad. Faith, Fitness, Finance, and Family, built on the foundation of The Freedom Journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f4ede1; --cream-2:#ece2cf; --paper:#fbf8f2; --stone:#efe6d6;
+    --navy:#14213d; --navy-2:#1d2d52; --gold:#b98a2f; --gold-2:#d4a94a;
+    --ink:#2b2b2b; --muted:#6b6457; --line:#e0d4bd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .serif{font-family:"Playfair Display",Georgia,serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  /* Ticker */
+  .ticker{background:var(--navy);color:var(--gold-2);overflow:hidden;white-space:nowrap;font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;height:34px;display:flex;align-items:center;position:sticky;top:0;z-index:60}
+  .ticker-track{display:inline-flex;gap:48px;animation:tick 40s linear infinite;padding-left:24px}
+  .ticker-track span::after{content:"✦";margin-left:48px;color:var(--gold)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Header */
+  header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:34px;z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mono{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;color:var(--navy);font-size:15px;font-weight:600;letter-spacing:.04em}
+  .brand-text strong{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--navy);letter-spacing:.06em;line-height:1.1;text-transform:uppercase}
+  .brand-text small{display:block;font-size:10px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-top:3px}
+  .menu{display:flex;align-items:center;gap:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+  .menu > a, .dd > button{padding:8px 0;border-bottom:2px solid transparent;background:none;border-top:0;border-left:0;border-right:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+  .menu > a:hover, .dd > button:hover, .menu > a.active, .dd > button.active{border-bottom-color:var(--gold)}
+  .dd{position:relative}
+  .dd-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,33,61,.12);padding:18px 22px;min-width:270px;display:none;text-transform:none;letter-spacing:0}
+  .dd:hover .dd-panel, .dd:focus-within .dd-panel{display:block}
+  .dd-panel h4{font-family:"Playfair Display",serif;font-size:15px;color:var(--navy);margin:4px 0 6px}
+  .dd-panel a{display:block;font-weight:500;font-size:14px;color:var(--muted);padding:6px 0}
+  .dd-panel a b{color:var(--navy);font-weight:700}
+  .dd-panel a:hover{color:var(--gold)}
+  .dd-panel hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+  .actions{display:flex;align-items:center;gap:16px}
+  .call{background:var(--gold);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.04em;white-space:nowrap;transition:background .2s}
+  .call:hover{background:var(--navy)}
+  .lang{display:flex;font-size:12px;font-weight:700;letter-spacing:.1em;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;padding:6px 10px;cursor:pointer;color:var(--muted);font:inherit}
+  .lang button.on{background:var(--navy);color:#fff}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:34px}
+  .burger span{display:block;height:2px;background:var(--navy);margin:6px 4px}
+
+  /* Hero */
+  .hero{padding:80px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .hero h1{font-family:"Playfair Display",serif;color:var(--navy);font-size:clamp(40px,5.6vw,72px);line-height:1.04;font-weight:700;margin:18px 0 20px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+  .hero p.lede{font-size:18px;color:var(--muted);max-width:520px}
+  .hero p.lede b{color:var(--navy)}
+  .hero p.lede .ts{display:block;font-size:20px;margin-bottom:6px}
+  .rule{width:90px;height:2px;background:var(--gold);margin:26px 0}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.05em;transition:all .2s}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--gold)}
+  .btn-line{border:1.5px solid var(--navy);color:var(--navy)}
+  .btn-line:hover{background:var(--navy);color:#fff}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .portrait{position:relative;justify-self:end;width:100%;max-width:420px}
+  .portrait::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--gold);z-index:0}
+  .portrait img{position:relative;z-index:1;width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center 30%;box-shadow:0 24px 50px rgba(20,33,61,.18)}
+
+  /* Pillars */
+  .temple{background:linear-gradient(var(--cream),var(--cream-2));padding:90px 0 0}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 54px}
+  .section-head h2{font-family:"Playfair Display",serif;color:var(--navy);font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:12px 0 14px}
+  .section-head p{color:var(--muted);font-size:17px}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;z-index:2}
+  .pillar{background:var(--paper);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 22px 34px;box-shadow:0 10px 30px rgba(20,33,61,.07);transition:transform .25s, box-shadow .25s}
+  .pillar:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,33,61,.14)}
+  /* capital */
+  .pillar::before{content:"";display:block;width:calc(100% + 44px);height:16px;margin:0 -22px 0;background:var(--navy);border-bottom:3px solid var(--gold)}
+  /* fluting */
+  .pillar .flutes{position:absolute;inset:16px 0 0 0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(185,138,47,.06) 22px 23px);pointer-events:none}
+  .icon{width:66px;height:66px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;margin:34px 0 18px;color:var(--gold);background:var(--cream);position:relative}
+  .icon svg{width:30px;height:30px}
+  .pillar .tag{font-size:12px;letter-spacing:.3em;font-weight:700;color:var(--gold);text-transform:uppercase}
+  .pillar h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:24px;line-height:1.2;margin:8px 0 12px;position:relative;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+  .pillar p{font-size:15px;color:var(--muted);flex:1;position:relative}
+  .pillar .mini{width:40px;height:2px;background:var(--gold);margin:0 auto 16px}
+  .pillar .more{margin-top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--navy);border:1.5px solid var(--navy);padding:10px 18px;border-radius:999px;position:relative;transition:all .2s}
+  .pillar .more:hover{background:var(--navy);color:#fff}
+
+  /* Foundation */
+  .foundation{background:var(--navy);color:#fff;position:relative;margin-top:-1px}
+  .foundation::before{content:"";display:block;height:12px;background:var(--gold)}
+  .found-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:60px 0 70px}
+  .book{width:180px;aspect-ratio:2/3;background:linear-gradient(160deg,#1f3260,#0d172c);border:1px solid rgba(212,169,74,.5);box-shadow:10px 14px 30px rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:28px 14px;text-align:center}
+  .book .t{font-family:"Playfair Display",serif;color:var(--gold-2);font-size:24px;line-height:1.1}
+  .book .a{font-size:10px;letter-spacing:.3em;color:#e6dcc6;text-transform:uppercase}
+  .foundation .eyebrow{color:var(--gold-2)}
+  .foundation h2{font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,50px);line-height:1.1;margin:10px 0 14px}
+  .foundation h2 em{color:var(--gold-2)}
+  .foundation p{color:#cfd5e2;font-size:17px;max-width:620px}
+  .book-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px;max-width:640px}
+  .book-links h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
+  .book-links .row{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{border:1.5px solid var(--gold-2);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;transition:all .2s}
+  .pill:hover{background:var(--gold-2);color:var(--navy)}
+
+  /* About */
+  .about{padding:90px 0}
+  .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center}
+  .about blockquote{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(24px,2.6vw,32px);color:var(--navy);line-height:1.35;border-left:3px solid var(--gold);padding-left:26px}
+  .about h2{font-family:"Playfair Display",serif;color:var(--navy);font-size:38px;margin:10px 0 16px}
+  .about h2 .ev{color:var(--gold);letter-spacing:.06em}
+  .about p{color:var(--muted);font-size:17px;margin-bottom:22px}
+
+  /* Blog */
+  .blog{background:var(--cream-2);padding:80px 0}
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .post{background:#fff;padding:28px;border-top:3px solid var(--gold);transition:transform .2s}
+  .post:hover{transform:translateY(-4px)}
+  .post .cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .post h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:20px;line-height:1.3;margin:10px 0}
+  .post p{color:var(--muted);font-size:14px}
+  .post .soon{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  /* Contact */
+  .contact{padding:80px 0}
+  .contact-box{border:1.5px solid var(--gold);background:var(--paper);padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .contact-box h2{font-family:"Playfair Display",serif;color:var(--navy);font-size:34px}
+  .contact-box p{color:var(--muted);margin-top:6px}
+
+  /* Footer */
+  footer{background:var(--navy);color:#cfd5e2;padding:50px 0 30px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  footer .mono{color:#fff;border-color:var(--gold-2)}
+  footer .brand-text strong{color:#fff}
+  .social{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,169,74,.6);display:grid;place-items:center;color:#fff;transition:all .2s}
+  .social a:hover{background:var(--gold-2);color:var(--navy)}
+  .social svg{width:18px;height:18px}
+  .handle{font-weight:700;color:var(--gold-2);margin-left:8px}
+  .copy a.mmm{color:var(--gold-2);font-weight:700}
+  .copy a.mmm:hover{text-decoration:underline}
+  .copy{line-height:2;border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;font-size:13px;text-align:center;color:#8f99b0}
+
+  /* Mobile */
+  @media (max-width:1020px){
+    .menu{display:none;position:absolute;top:78px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:20px 24px;gap:12px;border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .dd-panel{position:static;transform:none;display:block;box-shadow:none;border:0;padding:6px 0 0 12px;background:none}
+    .burger{display:block}
+    .pillars{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .pillar h3{min-height:0}
+    .hero{padding:44px 0 50px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .portrait{justify-self:center;order:-1;max-width:340px}
+    
+    .pillars{grid-template-columns:1fr}
+    .found-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .foundation p{margin:0 auto}
+    .book-links{grid-template-columns:1fr;text-align:center}
+    .book-links .row{justify-content:center}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .posts{grid-template-columns:1fr}
+    .contact-box{padding:32px;text-align:center;justify-content:center}
+    .foot{flex-direction:column;text-align:center}
+    .brand-text small{letter-spacing:.24em}
+  }
+  @media (max-width:520px){
+    .nav{height:66px;gap:10px}
+    header .menu{top:66px}
+    .mono{width:38px;height:38px;font-size:13px}
+    header .brand-text strong{font-size:16px}
+    header .brand-text small{font-size:8px;letter-spacing:.18em}
+    .actions{gap:8px}
+    .call{padding:9px 12px;font-size:0}
+    .call::before{content:"☎ Call";font-size:13px}
+    .lang button{padding:5px 7px}
+    .portrait{max-width:300px;margin-right:18px}
+    body{overflow-x:hidden}
+  }
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+  /* Inner pages */
+  .page-hero{padding:80px 0 60px;background:linear-gradient(var(--cream),var(--cream-2))}
+  .page-hero h1{font-family:"Playfair Display",serif;color:var(--navy);font-size:clamp(40px,5.4vw,68px);line-height:1.05;margin:16px 0 18px}
+  .page-hero h1 em{color:var(--gold);font-weight:500}
+  .page-hero .lede{font-size:18px;color:var(--muted);max-width:680px}
+  .page-hero .lede b{color:var(--navy)}
+  .segments{padding:90px 0}
+  .seg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .seg{background:var(--paper);padding:34px 30px;border-top:3px solid var(--gold);box-shadow:0 10px 30px rgba(20,33,61,.06);display:flex;flex-direction:column}
+  .seg .num{font-family:"Playfair Display",serif;font-size:40px;color:var(--gold);line-height:1}
+  .seg h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:24px;margin:14px 0 10px}
+  .seg p{color:var(--muted);flex:1}
+  .seg .status{margin-top:20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--navy);border:1px solid var(--line);padding:7px 12px;border-radius:999px;align-self:flex-start}
+  .verse{margin:60px auto 0;max-width:760px;text-align:center;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--navy);line-height:1.45}
+  .verse cite{display:block;margin-top:12px;font-family:"DM Sans",sans-serif;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .calendar{background:var(--navy);padding:90px 0;color:#fff}
+  .calendar .section-head h2{color:#fff}
+  .calendar .section-head p{color:#cfd5e2}
+  .calendar .eyebrow{color:var(--gold-2)}
+  .events{display:flex;flex-direction:column;gap:16px;max-width:900px;margin:0 auto}
+  .event{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.04);border:1px solid rgba(212,169,74,.3);padding:22px 26px}
+  .event.featured{border-color:var(--gold-2);background:rgba(212,169,74,.08)}
+  .event .date{width:84px;min-width:84px;text-align:center;border-right:1px solid rgba(212,169,74,.4);padding-right:22px;display:flex;flex-direction:column}
+  .event .date .m{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+  .event .date .d{font-family:"Playfair Display",serif;font-size:38px;line-height:1.05}
+  .event .date .y{font-size:12px;color:#8f99b0}
+  .event .date.tba .m{font-size:16px}
+  .event .info{flex:1}
+  .event .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+  .event h3{font-family:"Playfair Display",serif;font-size:22px;margin:4px 0}
+  .event p{color:#cfd5e2;font-size:14px}
+  .btn.sm{padding:11px 20px;font-size:13px;background:var(--gold);}
+  .btn.sm:hover{background:#fff;color:var(--navy)}
+  .neighbors{padding:90px 0}
+  .neighbors-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+  .neighbors h2{font-family:"Playfair Display",serif;color:var(--navy);font-size:clamp(34px,4vw,48px);margin:10px 0 14px}
+  .neighbors h2 em{color:var(--gold)}
+  .neighbors p{color:var(--muted);font-size:17px}
+  .story-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .story{aspect-ratio:3/4;background:linear-gradient(160deg,var(--cream-2),var(--stone));border:1px dashed var(--gold);display:grid;place-items:center;text-align:center;padding:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .btn.disabled{opacity:.55;cursor:default}
+  .btn.disabled:hover{background:var(--navy)}
+  @media (max-width:760px){
+    .page-hero{padding:50px 0 44px}
+    .seg-grid{grid-template-columns:1fr}
+    .neighbors-grid{grid-template-columns:1fr;gap:30px}
+    .event{flex-wrap:wrap;gap:16px;padding:20px}
+    .event .btn{width:100%;justify-content:center}
+  }
+
+  .forwho{padding:80px 0 40px}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:860px;margin:0 auto}
+  .chips span{border:1.5px solid var(--gold);color:var(--navy);padding:10px 18px;border-radius:999px;font-weight:500;background:var(--paper)}
+  .blueprint{background:var(--navy);color:#fff;padding:90px 0}
+  .blueprint .section-head h2{color:#fff}
+  .blueprint .eyebrow{color:var(--gold-2)}
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .phase{background:rgba(255,255,255,.04);border:1px solid rgba(212,169,74,.35);padding:30px 26px}
+  .ph-head{display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid rgba(212,169,74,.35);margin-bottom:10px}
+  .ph-n{width:50px;height:50px;min-width:50px;border-radius:50%;background:var(--gold-2);color:var(--navy);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:20px;font-weight:700}
+  .ph-head h3{font-family:"Playfair Display",serif;font-size:26px;line-height:1.1}
+  .ph-head p{font-size:13px;color:#cfd5e2}
+  .phase ol{list-style:none;counter-reset:none}
+  .phase li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .phase li:last-child{border-bottom:0}
+  .phase li b{display:block;font-family:"Playfair Display",serif;font-size:19px;color:var(--gold-2);margin-bottom:4px}
+  .phase li span{color:#cfd5e2;font-size:15px}
+  .verse.light{color:#fff}
+  .kit{padding:90px 0}
+  .kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .kit h2{font-family:"Playfair Display",serif;color:var(--navy);font-size:clamp(30px,3.4vw,42px);margin:10px 0 20px}
+  .kit-list{list-style:none}
+  .kit-list li{padding:12px 0 12px 32px;position:relative;border-bottom:1px solid var(--line);font-size:17px}
+  .kit-list li::before{content:"✦";position:absolute;left:4px;color:var(--gold)}
+  .devo{background:var(--paper);border:1.5px solid var(--gold);padding:34px;display:flex;gap:28px;align-items:center}
+  .book.sm{width:130px;min-width:130px;padding:20px 10px}
+  .book.sm .t{font-size:18px}
+  .devo h3{font-family:"Playfair Display",serif;color:var(--navy);font-size:24px;margin-bottom:6px}
+  .devo p{color:var(--muted);margin-bottom:16px}
+  .devo .row{display:flex;gap:10px;flex-wrap:wrap}
+  .pill.dark{border-color:var(--navy);color:var(--navy)}
+  .pill.dark:hover{background:var(--navy);color:#fff}
+  @media (max-width:1020px){.phases{grid-template-columns:1fr}}
+  @media (max-width:760px){
+    .kit-grid{grid-template-columns:1fr;gap:34px}
+    .devo{flex-direction:column;text-align:center}
+    .devo .row{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span><span>Stay Blessed and Highly Favored</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="Susy Gordon home">
+      <span class="mono">SG</span>
+      <span class="brand-text"><strong>Susy Gordon</strong><small data-en="The Launch Pad" data-es="La Plataforma">The Launch Pad</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+      <a href="about.html" data-en="About" data-es="Sobre Mí">About</a>
+      <div class="dd">
+        <button type="button" class="active" data-en="Pillars ▾" data-es="Pilares ▾">Pillars ▾</button>
+        <div class="dd-panel">
+          <a href="faith.html"><b data-en="Faith" data-es="Fe">Faith</b> · Speak Life Ministry</a>
+          <a href="fitness.html"><b data-en="Fitness" data-es="Salud">Fitness</b> · <span data-en="The Fitness Sanctuary" data-es="El Santuario de Salud">The Fitness Sanctuary</span></a>
+          <a href="finance.html"><b data-en="Finance" data-es="Finanzas">Finance</b> · <span data-en="Build &amp; Protect" data-es="Construir y Proteger">Build &amp; Protect</span></a>
+          <a href="family.html"><b data-en="Family" data-es="Familia">Family</b> · <span data-en="Restore" data-es="Restaurar">Restore</span></a>
+        </div>
+      </div>
+      <a href="merchandise.html" data-en="Merchandise" data-es="Tienda">Merchandise</a>
+      <a href="blog.html" data-en="Blog" data-es="Blog">Blog</a>
+    </nav>
+    <div class="actions">
+      <a class="call" href="tel:+18178608989"><span class="full">☎ Call </span>817-860-8989</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="on" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow" data-en="Family · Restore" data-es="Familia · Restaurar">Family · Restore</div>
+    <h1 data-en="The <em>Blueprint</em>" data-es="El <em>Plan</em>">The <em>Blueprint</em></h1>
+    <p class="lede" data-en="One-on-one guidance for individuals and families through life's hardest seasons. This is the blueprint I followed to walk with God, and <b>no matter what you're going through, it's the same blueprint.</b> I'll walk it with you, and we'll stay accountable together." data-es="Acompañamiento personal para individuos y familias en las temporadas más difíciles. Este es el plan que seguí para caminar con Dios, y <b>no importa lo que estés viviendo, es el mismo plan.</b> Lo caminaré contigo y nos mantendremos responsables juntos.">One-on-one guidance for individuals and families through life's hardest seasons. This is the blueprint I followed to walk with God, and <b>no matter what you're going through, it's the same blueprint.</b> I'll walk it with you, and we'll stay accountable together.</p>
+    <div class="rule"></div>
+    <div class="hero-btns">
+      <a href="#blueprint" class="btn btn-navy" data-en="See the Blueprint ↓" data-es="Ver el Plan ↓">See the Blueprint ↓</a>
+      <a href="https://calendar.app.google/VDRXnRKN13RDfE5GA" target="_blank" rel="noopener" class="btn btn-line" data-en="Begin Restoration" data-es="Comienza la Restauración">Begin Restoration</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="forwho">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="Restoration &amp; Deliverance" data-es="Restauración y Liberación">Restoration &amp; Deliverance</div>
+      <h2 data-en="Whatever You're Facing" data-es="Lo Que Sea Que Enfrentes">Whatever You're Facing</h2>
+    </div>
+    <div class="chips">
+      <span data-en="Broken relationships" data-es="Relaciones rotas">Broken relationships</span>
+      <span data-en="Family conflict" data-es="Conflictos familiares">Family conflict</span>
+      <span data-en="Addiction &amp; recovery" data-es="Adicción y recuperación">Addiction &amp; recovery</span>
+      <span data-en="Grief &amp; loss" data-es="Duelo y pérdida">Grief &amp; loss</span>
+      <span data-en="Starting over" data-es="Empezar de nuevo">Starting over</span>
+      <span data-en="Feeling far from God" data-es="Sentirse lejos de Dios">Feeling far from God</span>
+      <span data-en="Learning the Bible" data-es="Aprender la Biblia">Learning the Bible</span>
+    </div>
+  </div>
+</section>
+
+<!-- BLUEPRINT -->
+<section class="blueprint" id="blueprint">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-en="My Blueprint for Walking with God" data-es="Mi Plan para Caminar con Dios">My Blueprint for Walking with God</div>
+      <h2 data-en="Nine Steps. Three Seasons." data-es="Nueve Pasos. Tres Temporadas.">Nine Steps. Three Seasons.</h2>
+    </div>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="ph-head"><span class="ph-n">I</span><div><h3 data-en="Prepare" data-es="Prepárate">Prepare</h3><p data-en="Clear the ground" data-es="Limpia el terreno">Clear the ground</p></div></div>
+        <ol>
+          <li><b data-en="Take Inventory" data-es="Haz un Inventario">Take Inventory</b><span data-en="Look honestly at yourself and your space. What needs to change?" data-es="Mírate con honestidad a ti mismo y a tu espacio. ¿Qué necesita cambiar?">Look honestly at yourself and your space. What needs to change?</span></li>
+          <li><b data-en="Forgive &amp; Ask Forgiveness" data-es="Perdona y Pide Perdón">Forgive &amp; Ask Forgiveness</b><span data-en="The most important step. Forgive others, and ask God and others to forgive you." data-es="El paso más importante. Perdona a otros, y pide perdón a Dios y a los demás.">The most important step. Forgive others, and ask God and others to forgive you.</span></li>
+          <li><b data-en="Create Space" data-es="Crea un Espacio">Create Space</b><span data-en="Set apart a place for you and God: a desk, a binder, notebook paper, a pen, and your Bible." data-es="Aparta un lugar para ti y Dios: un escritorio, una carpeta, hojas de cuaderno, una pluma y tu Biblia.">Set apart a place for you and God: a desk, a binder, notebook paper, a pen, and your Bible.</span></li>
+        </ol>
+      </div>
+      <div class="phase">
+        <div class="ph-head"><span class="ph-n">II</span><div><h3 data-en="Grow" data-es="Crece">Grow</h3><p data-en="Build the relationship" data-es="Construye la relación">Build the relationship</p></div></div>
+        <ol start="4">
+          <li><b data-en="Dive into the Word" data-es="Sumérgete en la Palabra">Dive into the Word</b><span data-en="Just start reading. You don't need to have it all figured out." data-es="Solo empieza a leer. No necesitas tenerlo todo resuelto.">Just start reading. You don't need to have it all figured out.</span></li>
+          <li><b data-en="Write It Down" data-es="Escríbelo">Write It Down</b><span data-en="Journal everything you hear from God, no matter how small." data-es="Escribe todo lo que escuches de Dios, sin importar lo pequeño que sea.">Journal everything you hear from God, no matter how small.</span></li>
+          <li><b data-en="Apply the Word" data-es="Aplica la Palabra">Apply the Word</b><span data-en="Put what you learn into practice in your everyday life." data-es="Pon en práctica lo que aprendes en tu vida diaria.">Put what you learn into practice in your everyday life.</span></li>
+        </ol>
+      </div>
+      <div class="phase">
+        <div class="ph-head"><span class="ph-n">III</span><div><h3 data-en="Go" data-es="Ve">Go</h3><p data-en="Live it and pass it on" data-es="Vívelo y compártelo">Live it and pass it on</p></div></div>
+        <ol start="7">
+          <li><b data-en="Use a Guide" data-es="Usa una Guía">Use a Guide</b><span data-en="Stay in the Word daily with a guide alongside your Bible. I used AI to help me build mine, and it became The Freedom Journey 365 Day Devotional." data-es="Mantente en la Palabra cada día con una guía junto a tu Biblia. Usé IA para ayudarme a crear la mía, y se convirtió en el Devocional de 365 Días de La Jornada de Libertad.">Stay in the Word daily with a guide alongside your Bible. I used AI to help me build mine, and it became The Freedom Journey 365 Day Devotional.</span></li>
+          <li><b data-en="Share Your Testimony" data-es="Comparte Tu Testimonio">Share Your Testimony</b><span data-en="Share the Word and what God has done in your life." data-es="Comparte la Palabra y lo que Dios ha hecho en tu vida.">Share the Word and what God has done in your life.</span></li>
+          <li><b data-en="Stay Accountable" data-es="Mantente Responsable">Stay Accountable</b><span data-en="We walk this together with regular check-ins, so you keep going." data-es="Caminamos juntos con reuniones regulares para que sigas adelante.">We walk this together with regular check-ins, so you keep going.</span></li>
+        </ol>
+      </div>
+    </div>
+    <blockquote class="verse light">"And I will restore to you the years that the locust hath eaten."<cite>Joel 2:25 (KJV)</cite></blockquote>
+  </div>
+</section>
+
+<!-- STARTER KIT + DEVOTIONAL -->
+<section class="kit">
+  <div class="wrap kit-grid">
+    <div>
+      <div class="eyebrow" data-en="Your Starter Kit" data-es="Tu Kit de Inicio">Your Starter Kit</div>
+      <h2 data-en="Everything You Need to Begin" data-es="Todo Lo Que Necesitas para Comenzar">Everything You Need to Begin</h2>
+      <ul class="kit-list">
+        <li data-en="A Bible" data-es="Una Biblia">A Bible</li>
+        <li data-en="A binder with notebook paper" data-es="Una carpeta con hojas de cuaderno">A binder with notebook paper</li>
+        <li data-en="A pen" data-es="Una pluma">A pen</li>
+        <li data-en="A quiet space set apart for God" data-es="Un espacio tranquilo apartado para Dios">A quiet space set apart for God</li>
+        <li data-en="The Freedom Journey 365 Day Devotional" data-es="El Devocional de 365 Días de La Jornada de Libertad">The Freedom Journey 365 Day Devotional</li>
+      </ul>
+    </div>
+    <div class="devo">
+      <div class="book sm" aria-hidden="true"><span class="a">Susy Gordon</span><span class="t">The Freedom Journey</span><span class="a">365 Day Devotional</span></div>
+      <div>
+        <h3 data-en="Your Daily Guide" data-es="Tu Guía Diaria">Your Daily Guide</h3>
+        <p data-en="One year of daily devotions to keep you in the Word." data-es="Un año de devocionales diarios para mantenerte en la Palabra.">One year of daily devotions to keep you in the Word.</p>
+        <div class="row">
+          <a class="pill dark" href="https://a.co/d/03hPxaxe" target="_blank" rel="noopener">English</a>
+          <a class="pill dark" href="https://a.co/d/08uqYeAc" target="_blank" rel="noopener">Español</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2 data-en="Let's Walk It Together" data-es="Caminémoslo Juntos">Let's Walk It Together</h2>
+        <p data-en="Book a one-on-one session for yourself or your family. We'll start where you are." data-es="Agenda una sesión personal para ti o tu familia. Comenzaremos donde estás.">Book a one-on-one session for yourself or your family. We'll start where you are.</p>
+      </div>
+      <a href="https://calendar.app.google/VDRXnRKN13RDfE5GA" target="_blank" rel="noopener" class="btn btn-navy" data-en="Begin Restoration" data-es="Comienza la Restauración">Begin Restoration</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <span class="mono">SG</span>
+        <span class="brand-text"><strong>Susy Gordon</strong><small data-en="The Launch Pad" data-es="La Plataforma">The Launch Pad</small></span>
+      </div>
+      <div class="social">
+        <a href="https://www.facebook.com/susygordon89" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.6 0-4.4 2.7-4.4 4.4v2.1H7.5v3.8h2.1V22H14v-9.7h3l.4-3.8z"/></svg></a>
+        <a href="https://www.instagram.com/susygordon89" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@susygordon89" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.4 6.4 0 1 0 5.5 6.3V8.8a8 8 0 0 0 4.6 1.5V6.9a4.6 4.6 0 0 1-4.6-4.9z"/></svg></a>
+        <a href="https://www.youtube.com/@susygordon89" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.2V8.8l5.2 3.2z"/></svg></a>
+        <a href="mailto:ask@SusyGordon.com" aria-label="Email Susy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        <span class="handle">@susygordon89</span>
+      </div>
+    </div>
+    <div class="copy">© 2026 Susy Gordon · <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span><br><span data-en="Powered by" data-es="Desarrollado por">Powered by</span> <a href="https://megamissionmedia.com" target="_blank" rel="noopener" class="mmm">Mega Mission Media</a></div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btns=document.querySelectorAll('.lang button');
+    function setLang(l){
+      document.documentElement.lang=l;
+      document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});
+      btns.forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);});
+      try{localStorage.setItem('sg-lang',l);}catch(e){}
+    }
+    btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+    try{var s=localStorage.getItem('sg-lang');if(s==='es')setLang('es');}catch(e){}
+    document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open');});});
+  })();
+</script>
+</body>
+</html>
